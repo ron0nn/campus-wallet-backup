@@ -1,0 +1,20 @@
+﻿{
+    "run_id":  "CWFB-BERGELDI-ARON-20261206-RUN01",
+    "file_id":  "0702dda3-b1dc-4994-b5a3-39890c4c15cd",
+    "bucket":  "cwfb-bergeldi-aron-20261206-run01",
+    "started":  "2026-12-06T16:16:11.1722985+05:00",
+    "ended":  "2026-12-06T16:16:25.5870775+05:00",
+    "size_bytes":  63,
+    "original_key":  "originals/CWFB-BERGELDI-ARON-20261206-RUN01/0702dda3-b1dc-4994-b5a3-39890c4c15cd/sample.txt",
+    "backup_key":  "backups/CWFB-BERGELDI-ARON-20261206-RUN01/0702dda3-b1dc-4994-b5a3-39890c4c15cd/sample.txt",
+    "restored_key":  "restored/CWFB-BERGELDI-ARON-20261206-RUN01/0702dda3-b1dc-4994-b5a3-39890c4c15cd/sample.txt",
+    "original_sha256":  "510bff318a64e06bf7d42d3e9c3c7289daba10092dddbc9d77fa1e88c46825f1",
+    "backup_sha256":  "510bff318a64e06bf7d42d3e9c3c7289daba10092dddbc9d77fa1e88c46825f1",
+    "restored_sha256":  "510bff318a64e06bf7d42d3e9c3c7289daba10092dddbc9d77fa1e88c46825f1",
+    "original_head":  404,
+    "unsigned_get":  403,
+    "catalogue_backup_status":  "BACKED_UP",
+    "backup_job_status":  "VERIFIED",
+    "restored_status":  "RESTORED",
+    "bytes_identical":  true
+}

@@ -1,0 +1,128 @@
+ Container campus-wallet-backup-minio-1 Running 
+ Container campus-wallet-backup-yb1-1 Running 
+ Container campus-wallet-backup-yb1-volume-init-1 Starting 
+ Container campus-wallet-backup-yb1-volume-init-1 Started 
+ Container campus-wallet-backup-yb1-volume-init-1 Waiting 
+ Container campus-wallet-backup-yb1-volume-init-1 Exited 
+ Container campus-wallet-backup-yb1-1 Waiting 
+ Container campus-wallet-backup-minio-1 Waiting 
+ Container campus-wallet-backup-yb1-volume-init-1 Waiting 
+ Container campus-wallet-backup-yb1-volume-init-1 Exited 
+ Container campus-wallet-backup-yb1-1 Healthy 
+ Container campus-wallet-backup-minio-1 Healthy 
+ Image campus-wallet-backup-backup-worker-1 Building 
+ Image campus-wallet-backup-api Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.16kB 0.0s done
+#1 DONE 0.0s
+
+#2 [backup-worker-1 internal] load build definition from Dockerfile
+#2 DONE 0.0s
+
+#2 [backup-worker-1 internal] load build definition from Dockerfile
+#2 transferring dockerfile: 317B 0.0s done
+#2 DONE 0.0s
+
+#3 [auth] library/python:pull token for registry-1.docker.io
+#3 DONE 0.0s
+
+#4 [backup-worker-1 internal] load metadata for docker.io/library/python:3.12-slim
+#4 DONE 1.3s
+
+#5 [backup-worker-1 internal] load .dockerignore
+#5 transferring context: 127B 0.0s done
+#5 DONE 0.0s
+
+#6 [backup-worker-1 internal] load build context
+#6 transferring context: 12.75kB 0.0s done
+#6 DONE 0.0s
+
+#7 [backup-worker-1 1/7] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#7 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.0s done
+#7 DONE 0.0s
+
+#8 [api 2/7] WORKDIR /service
+#8 CACHED
+
+#9 [api 4/7] RUN pip install --no-cache-dir -r requirements.txt
+#9 CACHED
+
+#10 [api 3/7] COPY requirements.txt .
+#10 CACHED
+
+#11 [api 5/7] COPY app ./app
+#11 CACHED
+
+#12 [api 6/7] COPY scripts ./scripts
+#12 DONE 0.0s
+
+#12 [backup-worker-1 6/7] COPY scripts ./scripts
+#12 DONE 0.0s
+
+#13 [backup-worker-1 7/7] COPY tests ./tests
+#13 DONE 0.1s
+
+#14 [api] exporting to image
+#14 exporting layers
+#14 exporting layers 0.2s done
+#14 exporting manifest sha256:eccc0a100ace60e828493fd536061f3d4e701a839282ab573a4530e49e36f117 0.1s done
+#14 exporting config sha256:0040a5d5689f5a55588e5eeac10710b8335abfe1cdf5111026820773dacf21c5 0.0s done
+#14 exporting attestation manifest sha256:9dd5f0f084bcf8e7508ea839773a8e751a72c05f76a3706c8c6dcf1a1e61c9e6
+#14 exporting attestation manifest sha256:9dd5f0f084bcf8e7508ea839773a8e751a72c05f76a3706c8c6dcf1a1e61c9e6 0.0s done
+#14 exporting manifest list sha256:e0f047f273cb037e0c2dbbee12f973ee270d7aa23b5b14c27cae900e85f6adf8 0.0s done
+#14 naming to docker.io/library/campus-wallet-backup-api:latest done
+#14 unpacking to docker.io/library/campus-wallet-backup-api:latest
+#14 unpacking to docker.io/library/campus-wallet-backup-api:latest 0.0s done
+#14 DONE 0.5s
+
+#15 [backup-worker-1] exporting to image
+#15 exporting layers 0.2s done
+#15 exporting manifest sha256:60cd20a83cbe3d0ce9c10b561c46ccb63c70591d40a29c8cb0f71ce11de43672 0.0s done
+#15 exporting config sha256:807068b4836475660ea70053b6ae0f235b912f3451521f9ea63bda73b91b3db0 0.0s done
+#15 exporting attestation manifest sha256:41ac4fd36ca1d32f86aabf1eb7a97b922f83f0157bd3deb871e4c08ebe4a1d4d 0.0s done
+#15 exporting manifest list sha256:02b9afe3c1e56ba758ae575f3ce666d7e84cba3963d6efc24f28fa7a2fc566d5 0.0s done
+#15 naming to docker.io/library/campus-wallet-backup-backup-worker-1:latest done
+#15 unpacking to docker.io/library/campus-wallet-backup-backup-worker-1:latest 0.1s done
+#15 DONE 0.5s
+
+#16 [backup-worker-1] resolving provenance for metadata file
+#16 DONE 0.0s
+
+#17 [api] resolving provenance for metadata file
+#17 DONE 0.0s
+ Image campus-wallet-backup-backup-worker-1 Built 
+ Image campus-wallet-backup-api Built 
+ Container campus-wallet-backup-minio-1 Running 
+ Container campus-wallet-backup-yb1-1 Running 
+ Container campus-wallet-backup-api-1 Recreate 
+ Container campus-wallet-backup-api-1 Recreated 
+ Container campus-wallet-backup-backup-worker-1-1 Recreate 
+ Container campus-wallet-backup-backup-worker-1-1 Recreated 
+ Container campus-wallet-backup-yb1-volume-init-1 Starting 
+ Container campus-wallet-backup-yb1-volume-init-1 Started 
+ Container campus-wallet-backup-yb1-volume-init-1 Waiting 
+ Container campus-wallet-backup-yb1-volume-init-1 Exited 
+ Container campus-wallet-backup-yb1-1 Waiting 
+ Container campus-wallet-backup-yb1-1 Healthy 
+ Container campus-wallet-backup-api-1 Starting 
+ Container campus-wallet-backup-api-1 Started 
+ Container campus-wallet-backup-api-1 Waiting 
+ Container campus-wallet-backup-api-1 Healthy 
+ Container campus-wallet-backup-backup-worker-1-1 Starting 
+ Container campus-wallet-backup-backup-worker-1-1 Started 
+ Container campus-wallet-backup-yb1-volume-init-1 Waiting 
+ Container campus-wallet-backup-yb1-1 Waiting 
+ Container campus-wallet-backup-minio-1 Waiting 
+ Container campus-wallet-backup-backup-worker-1-1 Waiting 
+ Container campus-wallet-backup-api-1 Waiting 
+ Container campus-wallet-backup-minio-1 Healthy 
+ Container campus-wallet-backup-yb1-1 Healthy 
+ Container campus-wallet-backup-yb1-volume-init-1 Exited 
+ Container campus-wallet-backup-api-1 Healthy 
+ Container campus-wallet-backup-backup-worker-1-1 Healthy 
+NAME                                     IMAGE                                           COMMAND                  SERVICE           CREATED          STATUS                   PORTS
+campus-wallet-backup-api-1               campus-wallet-backup-api                        "uvicorn app.main:ap…"   api               12 seconds ago   Up 6 seconds (healthy)   127.0.0.1:8000->8000/tcp
+campus-wallet-backup-backup-worker-1-1   campus-wallet-backup-backup-worker-1            "python -m app.worker"   backup-worker-1   11 seconds ago   Up Less than a second    8000/tcp
+campus-wallet-backup-minio-1             coollabsio/minio:RELEASE.2025-10-15T17-29-55Z   "/usr/bin/docker-ent…"   minio             7 minutes ago    Up 7 minutes             127.0.0.1:9000-9001->9000-9001/tcp
+campus-wallet-backup-yb1-1               yugabytedb/yugabyte:2026.1.3.2-b1               "/sbin/tini -- bin/y…"   yb1               5 minutes ago    Up 5 minutes (healthy)   127.0.0.1:5433->5433/tcp, 127.0.0.1:15433->15433/tcp
+{"status":"ok","run_id":"CWFB-BERGELDI-ARON-20261206-RUN01"}
