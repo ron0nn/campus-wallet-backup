@@ -22,22 +22,43 @@ A wallet transaction and its pending receipt metadata commit together in Yugabyt
 - At least 8 GB free RAM for the final three-node local cluster
 - Git
 
-## Local endterm setup
+## Endterm on Windows
 
-1. Copy `.env.example` to `.env`.
-2. Replace `RUN_ID`, `ADMIN_TOKEN`, `S3_BUCKET`, and the MinIO credential placeholders. Never commit `.env`.
-3. Start MinIO and create the bucket using the commands in the lab tutorial (A1).
-4. Start one database node, the API, and one worker:
+Start Docker Desktop with the Linux engine. In PowerShell, run these commands from the repository root. The first command creates `.env` with random local credentials and a private bucket if you are starting from a fresh clone.
 
-```bash
-docker compose up -d yb1
-until docker compose exec yb1 postgres/bin/pg_isready -U yugabyte -h yb1; do sleep 2; done
-docker compose up --build -d api backup-worker-1
-docker compose ps
-curl http://localhost:8000/health
-```
+~~~powershell
+powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File scripts/endterm.ps1 Start -RunId CWFB-REVIEWER-RUN01
+powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File scripts/endterm.ps1 Demo
+powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File scripts/endterm.ps1 Test
+~~~
 
-The health response must contain your own `RUN_ID`.
+On the author's machine, `Start` uses the existing `.env` and `CWFB-BERGELDI-ARON-20261206-RUN01`. Run it without the `-RunId` parameter there.
+
+`Start` waits for MinIO and one YugabyteDB node, checks the bucket through the official AWS CLI container, and starts FastAPI and `backup-worker-1`. The short `yb1-volume-init` container sets ownership of the named database volume to the database image's UID and GID before startup. The four long-running services use loopback host ports. APIs are at `http://127.0.0.1:8000`, with OpenAPI at `/docs` and the MinIO console at `http://127.0.0.1:9001`.
+
+### Demonstration and evidence
+
+1. Show `GET /health` with `status=ok` and the run ID. `POST /files?owner_name=student-a` uploads a small multipart file using the local `X-Admin-Token` header.
+2. Show `GET /files/{file_id}`. The catalogue holds the owner, file name, size, SHA-256, and status. The worker claims a pending job and reads and checks both stored objects before recording `BACKED_UP` and `VERIFIED`.
+3. Compare the sample hash with the independently downloaded backup. The run's three object namespaces are `originals/`, `backups/`, and `restored/`, each followed by `RUN_ID/file_id/filename`.
+4. Run `scripts/simulate_loss.py` with the exact original key. Its guard checks the catalogue, verified job, and backup bytes. A signed S3 `HEAD` shows that the original is absent.
+5. Show `POST /files/{file_id}/restore`, followed by `GET /files/{file_id}/download/restored`. The demo compares SHA-256 digests and the actual bytes.
+
+`Demo` records the workflow in a fresh directory under `evidence/`. Its default `local-demo-` directories are ignored by Git. The assessed run and raw `pytest` output are saved under [evidence](evidence/). `Test` runs the tutorial's file integration test and the invalid-upload test. The report and five slides are under [report](report/).
+
+~~~powershell
+powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File scripts/endterm.ps1 Stop
+~~~
+
+This stops the project and keeps the MinIO and YugabyteDB volumes for another rehearsal. Keep local credentials in `.env`. The AWS CLI joins the project network and signs S3 requests to the local MinIO endpoint.
+
+### Source and scope
+
+The reference code comes from the course handout *Campus Wallet, Receipt Backup and Recovery — Full Lab Tutorial*, Part C. Endterm adaptations cover local startup, file validation, worker run isolation, restore verification, guarded loss simulation, and integration evidence. Codex assisted with implementation, test execution, and documentation. The assessed scenario uses one machine, one database node, and one backup worker.
+
+- [AWS CLI container commands](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-docker.html)
+- [YugabyteDB Docker quick start](https://docs.yugabyte.com/stable/quick-start/docker/)
+- [MinIO upstream release used by the tutorial mirror](https://github.com/minio/minio/releases/tag/RELEASE.2025-10-15T17-29-55Z)
 
 ## Final cluster setup
 
