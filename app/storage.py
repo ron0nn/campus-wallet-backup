@@ -1,4 +1,6 @@
 import hashlib
+from contextlib import closing
+
 import boto3
 from .config import settings
 
@@ -13,7 +15,8 @@ def put_bytes(key, data):
 
 def get_bytes(key):
     response = s3.get_object(Bucket=settings.s3_bucket, Key=key)
-    return response["Body"].read()
+    with closing(response["Body"]) as body:
+        return body.read()
 
 def copy_object(source_key, destination_key):
     s3.copy_object(

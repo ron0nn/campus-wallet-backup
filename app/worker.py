@@ -53,14 +53,15 @@ def claim_job():
     with connect() as conn, conn.cursor() as cur:
         cur.execute(
             "WITH candidate AS ("
-            " SELECT job_id FROM backup_jobs WHERE status='PENDING' "
-            " OR (status='RUNNING' AND lease_until < now()) ORDER BY created_at LIMIT 1"
+            " SELECT j.job_id FROM backup_jobs j JOIN files f ON f.file_id=j.file_id "
+            " WHERE f.run_id=%s AND (j.status='PENDING' "
+            " OR (j.status='RUNNING' AND j.lease_until < now())) ORDER BY j.created_at LIMIT 1"
             ") UPDATE backup_jobs j SET status='RUNNING',worker_id=%s,"
             " lease_until=now()+(%s || ' seconds')::interval,attempts=j.attempts+1,updated_at=now() "
             " FROM candidate c WHERE j.job_id=c.job_id "
             " AND (j.status='PENDING' OR (j.status='RUNNING' AND j.lease_until<now())) "
             " RETURNING j.job_id,j.file_id,j.attempts",
-            (settings.worker_id, settings.lease_seconds),
+            (settings.run_id, settings.worker_id, settings.lease_seconds),
         )
         row = cur.fetchone()
         conn.commit()
@@ -79,8 +80,10 @@ def fail_job(job_id, message):
 
 def process_job(job):
     try:
+        log.info("backup claimed job=%s file=%s attempt=%s", job["job_id"], job["file_id"], job["attempts"])
         with connect() as conn, conn.cursor() as cur:
-            cur.execute("SELECT * FROM files WHERE file_id=%s", (job["file_id"],))
+            cur.execute("SELECT * FROM files WHERE file_id=%s AND run_id=%s",
+                        (job["file_id"], settings.run_id))
             row = cur.fetchone()
         if not row or not row["original_key"]:
             raise ValueError("Original object is not ready")
@@ -106,10 +109,10 @@ def process_job(job):
                 log.warning("completion ignored because another worker owns job=%s", job["job_id"])
                 return
             cur.execute("UPDATE files SET backup_key=%s,status='BACKED_UP',"
-                        "updated_at=now() WHERE file_id=%s",
-                        (backup_key, row["file_id"]))
+                        "updated_at=now() WHERE file_id=%s AND run_id=%s",
+                        (backup_key, row["file_id"], settings.run_id))
             conn.commit()
-        log.info("backup verified file=%s attempts=%s", row["file_id"], job["attempts"])
+        log.info("backup verified file=%s sha256=%s attempts=%s", row["file_id"], row["sha256"], job["attempts"])
     except Exception as exc:
         fail_job(job["job_id"], f"{type(exc).__name__}: {exc}")
 

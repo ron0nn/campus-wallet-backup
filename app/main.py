@@ -1,12 +1,15 @@
+import hashlib
 import io
 import json
 import uuid
-from contextlib import asynccontextmanager
+from contextlib import asynccontextmanager, contextmanager, suppress
 from decimal import Decimal
+from urllib.parse import quote
 
 import psycopg
+from botocore.exceptions import BotoCoreError, ClientError
 from fastapi import FastAPI, File, Header, HTTPException, UploadFile
-from fastapi.responses import StreamingResponse
+from fastapi.responses import Response
 from pydantic import BaseModel, Field
 
 from .config import settings
@@ -33,6 +36,17 @@ class TransferIn(BaseModel):
 def require_admin(x_admin_token: str | None):
     if x_admin_token != settings.admin_token:
         raise HTTPException(status_code=401, detail="Valid X-Admin-Token is required")
+
+@contextmanager
+def storage_request(missing_status: int = 404, missing_detail: str = "Object not found"):
+    try:
+        yield
+    except ClientError as exc:
+        if exc.response.get("Error", {}).get("Code") in {"NoSuchKey", "NotFound", "404"}:
+            raise HTTPException(missing_status, missing_detail) from exc
+        raise HTTPException(503, "Object storage is unavailable") from exc
+    except BotoCoreError as exc:
+        raise HTTPException(503, "Object storage is unavailable") from exc
 
 def public_file(row):
     return {
@@ -184,29 +198,44 @@ def read_ledger(transfer_id: uuid.UUID):
 async def upload_file(owner_name: str = "student", file: UploadFile = File(...),
                       x_admin_token: str | None = Header(default=None)):
     require_admin(x_admin_token)
+    owner_name = owner_name.strip()
+    if not 1 <= len(owner_name) <= 60:
+        raise HTTPException(422, "owner_name must be between 1 and 60 characters")
+    filename = file.filename or ""
+    if (not filename.strip() or filename in {".", ".."} or "/" in filename
+            or "\\" in filename or any(ord(char) < 32 for char in filename)
+            or len(filename.encode("utf-8")) > 255):
+        raise HTTPException(422, "A valid filename without path components is required")
     data = await file.read(MAX_FILE_BYTES + 1)
     if len(data) > MAX_FILE_BYTES:
         raise HTTPException(413, "Maximum file size is 5 MiB")
     if not data:
         raise HTTPException(422, "Empty files are not allowed")
     file_id = uuid.uuid4()
-    key = f"originals/{settings.run_id}/{file_id}/{file.filename}"
-    digest = put_bytes(key, data)
+    key = f"originals/{settings.run_id}/{file_id}/{filename}"
+    with storage_request():
+        digest = put_bytes(key, data)
+    commit_attempted = False
     try:
         with connect() as conn, conn.cursor() as cur:
             cur.execute(
                 "INSERT INTO files(file_id,run_id,owner_name,original_name,"
                 "file_kind,original_key,sha256,size_bytes,status) "
                 "VALUES (%s,%s,%s,%s,'UPLOAD',%s,%s,%s,'UPLOADED')",
-                (file_id, settings.run_id, owner_name, file.filename, key, digest, len(data)),
+                (file_id, settings.run_id, owner_name, filename, key, digest, len(data)),
             )
             cur.execute("INSERT INTO backup_jobs(job_id,file_id,status) VALUES (%s,%s,'PENDING')",
                         (uuid.uuid4(), file_id))
+            commit_attempted = True
             conn.commit()
-    except Exception:
-        delete_object(key)
-        raise
-    return {"file_id": str(file_id), "sha256": digest, "status": "UPLOADED", "run_id": settings.run_id}
+    except psycopg.Error as exc:
+        # A lost commit response can mean the catalogue transaction succeeded.
+        if not commit_attempted:
+            with suppress(BotoCoreError, ClientError):
+                delete_object(key)
+        raise HTTPException(503, "File catalogue is unavailable") from exc
+    return {"file_id": str(file_id), "sha256": digest, "size_bytes": len(data),
+            "status": "UPLOADED", "run_id": settings.run_id}
 
 @app.get("/files")
 def list_files():
@@ -237,9 +266,12 @@ def download_file(file_id: uuid.UUID, copy_kind: str):
     key = row[f"{copy_kind}_key"]
     if not key:
         raise HTTPException(404, f"No {copy_kind} copy is available")
-    response = s3.get_object(Bucket=settings.s3_bucket, Key=key)
-    return StreamingResponse(response["Body"].iter_chunks(), media_type="application/octet-stream",
-        headers={"Content-Disposition": f'attachment; filename="{row["original_name"]}"'})
+    with storage_request(missing_detail=f"No {copy_kind} copy is available"):
+        data = get_bytes(key)
+    filename = quote(row["original_name"], safe="")
+    return Response(data, media_type="application/octet-stream", headers={
+        "Content-Disposition": f"attachment; filename*=UTF-8''{filename}",
+    })
 
 @app.post("/files/{file_id}/restore")
 def restore_file(file_id: uuid.UUID, x_admin_token: str | None = Header(default=None)):
@@ -254,14 +286,18 @@ def restore_file(file_id: uuid.UUID, x_admin_token: str | None = Header(default=
         if row["job_status"] != "VERIFIED" or not row["backup_key"]:
             raise HTTPException(409, "A verified backup is required")
         restored_key = f"restored/{settings.run_id}/{file_id}/{row['original_name']}"
-        copy_object(row["backup_key"], restored_key)
-        restored = get_bytes(restored_key)
-        import hashlib
+        with storage_request(409, "Verified backup object is missing"):
+            backup = get_bytes(row["backup_key"])
+            if hashlib.sha256(backup).hexdigest() != row["sha256"]:
+                raise HTTPException(409, "Backup checksum does not match catalogue")
+            copy_object(row["backup_key"], restored_key)
+        with storage_request(503, "Restored object could not be read"):
+            restored = get_bytes(restored_key)
         if hashlib.sha256(restored).hexdigest() != row["sha256"]:
             raise HTTPException(500, "Restored checksum does not match catalogue")
         cur.execute("UPDATE files SET restored_key=%s,status='RESTORED',"
-                    "updated_at=now() WHERE file_id=%s",
-                    (restored_key, file_id))
+                    "updated_at=now() WHERE file_id=%s AND run_id=%s",
+                    (restored_key, file_id, settings.run_id))
         conn.commit()
     return {"file_id": str(file_id), "status": "RESTORED", "restored_key": restored_key,
             "sha256": row["sha256"]}
