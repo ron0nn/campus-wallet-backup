@@ -1,0 +1,3 @@
+/evidence/endterm-run/sample.txt -text
+/evidence/endterm-run/backup-copy.txt -text
+/evidence/endterm-run/restored-copy.txt -text

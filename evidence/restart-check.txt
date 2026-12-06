@@ -1,0 +1,9 @@
+Endterm Compose restart check
+Checked: 2026-12-06T17:42:53.7842697+05:00
+The project was stopped with docker compose down and started with scripts/endterm.ps1 Start.
+GET /health {"status":"ok","run_id":"CWFB-BERGELDI-ARON-20261206-RUN01"}
+GET /files/0702dda3-b1dc-4994-b5a3-39890c4c15cd
+{"file":{"file_id":"0702dda3-b1dc-4994-b5a3-39890c4c15cd","run_id":"CWFB-BERGELDI-ARON-20261206-RUN01","owner_name":"student-a","original_name":"sample.txt","file_kind":"UPLOAD","transfer_id":null,"sha256":"510bff318a64e06bf7d42d3e9c3c7289daba10092dddbc9d77fa1e88c46825f1","size_bytes":63,"status":"RESTORED"},"backup_job":{"status":"VERIFIED","worker_id":"worker-1","attempts":1,"last_error":null}}
+Downloaded restored bytes: 63
+Downloaded restored SHA-256: 510bff318a64e06bf7d42d3e9c3c7289daba10092dddbc9d77fa1e88c46825f1
+RESTART CHECK PASSED: the catalogue and verified restored bytes survived Compose down and up.
