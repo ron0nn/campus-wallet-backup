@@ -15,7 +15,8 @@ def generate_one_receipt():
     with connect() as conn, conn.cursor() as cur:
         cur.execute(
             "SELECT f.file_id,t.* FROM files f JOIN transfers t ON t.transfer_id=f.transfer_id "
-            "WHERE f.original_key IS NULL AND f.run_id=%s ORDER BY f.created_at LIMIT 1",
+            "WHERE f.original_key IS NULL AND f.run_id=%s ORDER BY f.created_at "
+            "LIMIT 1 FOR UPDATE OF f SKIP LOCKED",
             (settings.run_id,),
         )
         row = cur.fetchone()
@@ -55,7 +56,8 @@ def claim_job():
             "WITH candidate AS ("
             " SELECT j.job_id FROM backup_jobs j JOIN files f ON f.file_id=j.file_id "
             " WHERE f.run_id=%s AND (j.status='PENDING' "
-            " OR (j.status='RUNNING' AND j.lease_until < now())) ORDER BY j.created_at LIMIT 1"
+            " OR (j.status='RUNNING' AND j.lease_until < now())) ORDER BY j.created_at "
+            " LIMIT 1 FOR UPDATE OF j SKIP LOCKED"
             ") UPDATE backup_jobs j SET status='RUNNING',worker_id=%s,"
             " lease_until=now()+(%s || ' seconds')::interval,attempts=j.attempts+1,updated_at=now() "
             " FROM candidate c WHERE j.job_id=c.job_id "

@@ -2,6 +2,8 @@ import hashlib
 import os
 import time
 import uuid
+from concurrent.futures import ThreadPoolExecutor
+from threading import Barrier
 from contextlib import closing
 
 import boto3
@@ -57,6 +59,25 @@ def test_wallet_transfer_and_idempotency(wallet):
     second = transfer(sender, receiver, 25, key)
     assert first.status_code == 201 and second.status_code == 200
     assert first.json()["transfer_id"] == second.json()["transfer_id"]
+    assert transfer(sender, receiver, 26, key).status_code == 409
+
+
+def test_concurrent_last_balance():
+    sender = account("race", 100)
+    receivers = [account("left", 0), account("right", 0)]
+    gate = Barrier(2, timeout=10)
+
+    def spend(receiver):
+        gate.wait()
+        return transfer(sender, receiver, 80)
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        responses = list(pool.map(spend, receivers))
+    assert sorted(r.status_code for r in responses) == [201, 409]
+    assert next(r for r in responses if r.status_code == 409).json()["detail"] == "Insufficient balance"
+    balances = {item["account_id"]: item["balance"] for item in client.get("/accounts").json()}
+    assert balances[sender] == "20.00"
+    assert sorted(balances[key] for key in receivers) == ["0.00", "80.00"]
 
 def test_two_ledger_entries(wallet):
     sender, receiver = wallet

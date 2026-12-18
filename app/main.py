@@ -1,6 +1,8 @@
 import hashlib
 import io
 import json
+import random
+import time
 import uuid
 from contextlib import asynccontextmanager, contextmanager, suppress
 from decimal import Decimal
@@ -75,7 +77,8 @@ def public_transfer(row, receipt=None):
 
 def get_transfer_with_receipt(transfer_id):
     with connect() as conn, conn.cursor() as cur:
-        cur.execute("SELECT * FROM transfers WHERE transfer_id=%s", (transfer_id,))
+        cur.execute("SELECT * FROM transfers WHERE transfer_id=%s AND run_id=%s",
+                    (transfer_id, settings.run_id))
         transfer = cur.fetchone()
         if not transfer:
             raise HTTPException(404, "Transfer not found")
@@ -117,7 +120,7 @@ def list_accounts():
                  "balance": money(r["balance"])} for r in cur.fetchall()]
 
 @app.post("/transfers", status_code=201)
-def transfer(body: TransferIn, idempotency_key: str = Header(alias="Idempotency-Key"),
+def transfer(body: TransferIn, response: Response, idempotency_key: str = Header(alias="Idempotency-Key"),
              x_admin_token: str | None = Header(default=None)):
     require_admin(x_admin_token)
     if body.from_account == body.to_account:
@@ -125,13 +128,20 @@ def transfer(body: TransferIn, idempotency_key: str = Header(alias="Idempotency-
     if not 3 <= len(idempotency_key) <= 100:
         raise HTTPException(422, "Idempotency-Key must contain 3–100 characters")
 
+    for attempt in range(6):
+        try:
+            return post_transfer(body, idempotency_key, response)
+        except (psycopg.errors.SerializationFailure, psycopg.errors.DeadlockDetected):
+            # Only retry transactions that the database has aborted.
+            if attempt == 5:
+                raise HTTPException(503, "Conflict persists. Retry with the same key.")
+            time.sleep(random.uniform(0.01, 0.03) * 2**attempt)
+        except psycopg.OperationalError as exc:
+            raise HTTPException(503, "Database unavailable. Check the same key on retry.") from exc
+
+
+def post_transfer(body, idempotency_key, response):
     with connect() as conn, conn.cursor() as cur:
-        cur.execute("SELECT * FROM transfers WHERE run_id=%s AND idempotency_key=%s",
-                    (settings.run_id, idempotency_key))
-        existing = cur.fetchone()
-        if existing:
-            cur.execute("SELECT * FROM files WHERE transfer_id=%s", (existing["transfer_id"],))
-            return public_transfer(existing, cur.fetchone())
 
         cur.execute("SELECT * FROM accounts WHERE account_id IN (%s,%s) AND run_id=%s "
                     "ORDER BY account_id FOR UPDATE",
@@ -139,6 +149,12 @@ def transfer(body: TransferIn, idempotency_key: str = Header(alias="Idempotency-
         rows = cur.fetchall()
         if len(rows) != 2:
             raise HTTPException(404, "Sender or receiver account not found")
+        # A simultaneous request may have posted while this one waited for the locks.
+        cur.execute("SELECT * FROM transfers WHERE run_id=%s AND idempotency_key=%s",
+                    (settings.run_id, idempotency_key))
+        existing = cur.fetchone()
+        if existing:
+            return replay_transfer(cur, existing, body, response)
         accounts = {r["account_id"]: r for r in rows}
         sender = accounts[body.from_account]
         if sender["balance"] < body.amount:
@@ -175,9 +191,20 @@ def transfer(body: TransferIn, idempotency_key: str = Header(alias="Idempotency-
             cur.execute("SELECT * FROM transfers WHERE run_id=%s AND idempotency_key=%s",
                         (settings.run_id, idempotency_key))
             existing = cur.fetchone()
-            cur.execute("SELECT * FROM files WHERE transfer_id=%s", (existing["transfer_id"],))
-            return public_transfer(existing, cur.fetchone())
+            if not existing:
+                raise
+            return replay_transfer(cur, existing, body, response)
         return get_transfer_with_receipt(transfer_id)
+
+
+def replay_transfer(cur, existing, body, response):
+    if (existing["from_account"], existing["to_account"], existing["amount"]) != (
+        body.from_account, body.to_account, body.amount
+    ):
+        raise HTTPException(409, "This key was used for a different transfer")
+    response.status_code = 200
+    cur.execute("SELECT * FROM files WHERE transfer_id=%s", (existing["transfer_id"],))
+    return public_transfer(existing, cur.fetchone())
 
 @app.get("/transfers/{transfer_id}")
 def read_transfer(transfer_id: uuid.UUID):
@@ -186,8 +213,9 @@ def read_transfer(transfer_id: uuid.UUID):
 @app.get("/ledger/{transfer_id}")
 def read_ledger(transfer_id: uuid.UUID):
     with connect() as conn, conn.cursor() as cur:
-        cur.execute("SELECT * FROM ledger_entries WHERE transfer_id=%s "
-                    "ORDER BY direction", (transfer_id,))
+        cur.execute("SELECT l.* FROM ledger_entries l JOIN transfers t USING(transfer_id) "
+                    "WHERE transfer_id=%s AND t.run_id=%s ORDER BY direction",
+                    (transfer_id, settings.run_id))
         rows = cur.fetchall()
         if not rows:
             raise HTTPException(404, "No ledger entries found")
