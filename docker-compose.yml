@@ -23,7 +23,7 @@ services:
   yb1:
     image: yugabytedb/yugabyte:2026.1.3.2-b1
     hostname: yb1
-    command: bin/yugabyted start --base_dir=/home/yugabyte/yb_data --background=false
+    command: bin/yugabyted start --base_dir=/home/yugabyte/yb_data --background=false ${YB_FLAGS:-}
     ports: ["127.0.0.1:5433:5433", "127.0.0.1:15433:15433"]
     volumes: ["yb1-data:/home/yugabyte/yb_data"]
     depends_on:
@@ -37,11 +37,30 @@ services:
       retries: 24
     restart: unless-stopped
 
+  cluster-volume-init:
+    image: yugabytedb/yugabyte:2026.1.3.2-b1
+    profiles: ["cluster"]
+    user: "0:0"
+    network_mode: none
+    entrypoint: ["chown", "10001:100", "/node2", "/node3"]
+    command: []
+    volumes: ["yb2-data:/node2", "yb3-data:/node3"]
+
   yb2:
     image: yugabytedb/yugabyte:2026.1.3.2-b1
     hostname: yb2
     profiles: ["cluster"]
-    command: bin/yugabyted start --join=yb1 --base_dir=/home/yugabyte/yb_data --background=false
+    command: bin/yugabyted start --join=yb1 --base_dir=/home/yugabyte/yb_data --background=false ${YB_FLAGS:-}
+    depends_on: &join-dependencies
+      cluster-volume-init:
+        condition: service_completed_successfully
+      yb1:
+        condition: service_started
+    healthcheck: &join-health
+      test: ["CMD-SHELL", "postgres/bin/pg_isready -U yugabyte -h $$HOSTNAME -p 5433"]
+      interval: 5s
+      timeout: 5s
+      retries: 48
     volumes: ["yb2-data:/home/yugabyte/yb_data"]
     restart: unless-stopped
 
@@ -49,7 +68,9 @@ services:
     image: yugabytedb/yugabyte:2026.1.3.2-b1
     hostname: yb3
     profiles: ["cluster"]
-    command: bin/yugabyted start --join=yb1 --base_dir=/home/yugabyte/yb_data --background=false
+    command: bin/yugabyted start --join=yb1 --base_dir=/home/yugabyte/yb_data --background=false ${YB_FLAGS:-}
+    depends_on: *join-dependencies
+    healthcheck: *join-health
     volumes: ["yb3-data:/home/yugabyte/yb_data"]
     restart: unless-stopped
 
