@@ -60,7 +60,71 @@ The reference code comes from the course handout *Campus Wallet, Receipt Backup 
 - [YugabyteDB Docker quick start](https://docs.yugabyte.com/stable/quick-start/docker/)
 - [MinIO upstream release used by the tutorial mirror](https://github.com/minio/minio/releases/tag/RELEASE.2025-10-15T17-29-55Z)
 
-## Final cluster setup
+## Final defense on Windows
+
+Use a clean checkout of `final-release` with Docker Desktop running in Linux mode.
+Stop the Endterm stack before starting Final because both use the same local ports.
+Keep the original volumes. The Final launcher uses project `campus-wallet-final`
+and a separate ignored `.env.final` so the Endterm checkout stays usable.
+
+Run the initializer **once** on a new machine with your own unique uppercase ID.
+On a repeat deployment retain the existing local configuration and secrets.
+The initializer creates random credentials, the three-host connection and local
+memory settings for YugabyteDB. Allow approximately 8 GB free on the host.
+
+~~~powershell
+powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File scripts/init-final.ps1 -RunId CWFB-YOURNAME-FINAL-01
+function Start-WalletDemo { powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File scripts/final.ps1 @args }
+Start-WalletDemo Start
+Start-WalletDemo Status
+Start-WalletDemo Accounts
+Start-WalletDemo Pay
+Start-WalletDemo Repeat
+Start-WalletDemo Receipt
+Start-WalletDemo Lose
+Start-WalletDemo Restore
+Start-WalletDemo Race
+Start-WalletDemo Audit
+~~~
+
+Start waits for the three SQL servers and MinIO, builds the application images,
+creates the private bucket if missing, and starts the API and two workers.
+The API runs at http://127.0.0.1:8000 and the dashboard at http://127.0.0.1:15433.
+Accounts records fresh UUIDs in the ignored .final-session.json. Pay uses 25 credits.
+Repeat expects HTTP 200 and the same ID. Receipt checks both S3 objects against
+the transfer and journal. Lose removes only the verified demo receipt's original.
+Restore writes to restored/. Race uses a third account with 100 credits.
+Run Accounts again for a fresh demonstration.
+
+Run the following experiments separately. Lease temporarily recreates the workers
+with a 10-second delay, stops the first worker after a claim, observes a second
+attempt after the 15-second lease, and restores normal settings. Load sends 50
+one-credit transfers using the demo accounts. Use 1, 5 and 10 clients in turn.
+
+~~~powershell
+Start-WalletDemo Lease
+Start-WalletDemo Leaders
+Start-WalletDemo Test
+Start-WalletDemo Load -Clients 1
+Start-WalletDemo Load -Clients 5
+Start-WalletDemo Load -Clients 10
+Start-WalletDemo Audit
+~~~
+
+For B6, record Audit and Leaders before testing. In another terminal during Load,
+run `docker compose --env-file .env.final --profile cluster stop yb2`. Record
+Leaders, the dashboard, load output and Audit. Start yb2 again and wait for three
+live replicas. Only then stop yb2 and yb3 together. Try a transfer with a fresh
+key, record the error, start both nodes and verify membership, the key, balances
+and journals. A timeout has an unknown outcome until checked against the ledger.
+Perform this only on the local test database.
+
+For a persistence check run `Start-WalletDemo Stop` followed by `Start-WalletDemo Start`,
+then compare Audit and the receipt catalogue with the earlier results. Stop uses down
+without volume removal. Three containers share one host. A disk failure can affect
+every database replica and both MinIO copies.
+
+## Manual cluster settings for the tutorial
 
 Set the multi-host connection string in `.env`:
 

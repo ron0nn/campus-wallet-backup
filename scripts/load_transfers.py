@@ -1,4 +1,7 @@
 import os
+import json
+import math
+from datetime import datetime, timezone
 import statistics
 import time
 import uuid
@@ -16,11 +19,17 @@ headers = {"X-Admin-Token": token}
 def one_request(_):
     key = str(uuid.uuid4())
     started = time.perf_counter()
-    response = httpx.post(f"{base}/transfers",
-        json={"from_account": sender, "to_account": receiver, "amount": "1.00"},
-        headers={**headers, "Idempotency-Key": key}, timeout=30)
+    try:
+        response = httpx.post(f"{base}/transfers",
+            json={"from_account": sender, "to_account": receiver, "amount": "1.00"},
+            headers={**headers, "Idempotency-Key": key}, timeout=30, trust_env=False)
+        status = response.status_code
+    except httpx.RequestError as exc:
+        status = type(exc).__name__
     elapsed = (time.perf_counter() - started) * 1000
-    return response.status_code, elapsed
+    print(json.dumps({"utc": datetime.now(timezone.utc).isoformat(), "key": key,
+                      "status": status, "ms": round(elapsed, 2)}), flush=True)
+    return status, elapsed
 
 started = time.perf_counter()
 with ThreadPoolExecutor(max_workers=workers) as pool:
@@ -28,8 +37,8 @@ with ThreadPoolExecutor(max_workers=workers) as pool:
 elapsed = time.perf_counter() - started
 latencies = sorted(r[1] for r in results)
 errors = [r for r in results if r[0] not in (200, 201)]
-p95_index = min(len(latencies) - 1, int(0.95 * len(latencies)))
-print({"requests": count, "concurrency": workers, "seconds": round(elapsed, 2),
+p95_index = math.ceil(0.95 * len(latencies)) - 1
+print(json.dumps({"run_id": os.environ["RUN_ID"], "requests": count, "concurrency": workers, "seconds": round(elapsed, 2),
        "requests_per_second": round(count / elapsed, 2),
        "median_ms": round(statistics.median(latencies), 2),
-       "p95_ms": round(latencies[p95_index], 2), "errors": len(errors)})
+       "p95_ms": round(latencies[p95_index], 2), "errors": len(errors)}))
