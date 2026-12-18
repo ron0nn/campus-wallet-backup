@@ -1,6 +1,6 @@
 Campus Wallet | Final deployment and experiments
 Student: Bergeldi Aron
-Student ID: not supplied
+Student ID: S23067436
 RUN_ID: CWFB-BERGELDI-ARON-FINAL-01
 Git repository: https://github.com/ron0nn/campus-wallet-backup
 Final release commit: b33994c1d0bc9d501ab8accb0b56651b78c35afb
