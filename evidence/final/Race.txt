@@ -1,0 +1,46 @@
+{
+  "before": {
+    "3922890e-0617-4aa0-9d19-640627f07385": "975.00",
+    "76aaaf56-3488-4f00-8f6f-9a4f4fc157d0": "125.00",
+    "27a0a0d8-a796-4c3c-ae5c-69608b20366d": "100.00"
+  },
+  "responses": [
+    {
+      "status": 201,
+      "receiver": "3922890e-0617-4aa0-9d19-640627f07385",
+      "result": {
+        "transfer_id": "68cda355-8233-45e6-a0fe-a63b51f168d0",
+        "run_id": "CWFB-BERGELDI-ARON-FINAL-01",
+        "idempotency_key": "race-27a0a0d8-a796-4c3c-ae5c-69608b20366d-3922890e-0617-4aa0-9d19-640627f07385",
+        "from_account": "27a0a0d8-a796-4c3c-ae5c-69608b20366d",
+        "to_account": "3922890e-0617-4aa0-9d19-640627f07385",
+        "amount": "80.00",
+        "status": "RECEIPT_PENDING",
+        "receipt": {
+          "file_id": "7867ed4d-1cb5-4ce6-bec0-58cba50bfe7a",
+          "run_id": "CWFB-BERGELDI-ARON-FINAL-01",
+          "owner_name": "wallet-service",
+          "original_name": "receipt-68cda355-8233-45e6-a0fe-a63b51f168d0.json",
+          "file_kind": "RECEIPT",
+          "transfer_id": "68cda355-8233-45e6-a0fe-a63b51f168d0",
+          "sha256": null,
+          "size_bytes": null,
+          "status": "PENDING"
+        }
+      }
+    },
+    {
+      "status": 409,
+      "receiver": "76aaaf56-3488-4f00-8f6f-9a4f4fc157d0",
+      "result": {
+        "detail": "Insufficient balance"
+      }
+    }
+  ],
+  "after": {
+    "3922890e-0617-4aa0-9d19-640627f07385": "1055.00",
+    "76aaaf56-3488-4f00-8f6f-9a4f4fc157d0": "125.00",
+    "27a0a0d8-a796-4c3c-ae5c-69608b20366d": "20.00"
+  },
+  "posted": 1
+}

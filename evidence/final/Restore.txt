@@ -1,0 +1,11 @@
+{
+  "restored": {
+    "file_id": "81f6017b-aa6d-4a77-b6ae-d36f4595611c",
+    "status": "RESTORED",
+    "restored_key": "restored/CWFB-BERGELDI-ARON-FINAL-01/81f6017b-aa6d-4a77-b6ae-d36f4595611c/receipt-d5fd4eb2-d98e-4c25-a0b5-bc6ab7643f81.json",
+    "sha256": "c59a89c2dae07416494a7bbfbf0ac8ab3d3f12c83791d37b069174b2bad75366"
+  },
+  "catalogue_sha256": "c59a89c2dae07416494a7bbfbf0ac8ab3d3f12c83791d37b069174b2bad75366",
+  "downloaded_sha256": "c59a89c2dae07416494a7bbfbf0ac8ab3d3f12c83791d37b069174b2bad75366",
+  "bytes_equal_to_backup": true
+}

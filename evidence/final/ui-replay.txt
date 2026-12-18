@@ -1,0 +1,16 @@
+2026-12-18T20:10:36.4945944+05:00
+ Container campus-wallet-final-yb2-1 Stopping 
+ Container campus-wallet-final-yb2-1 Stopped 
+Tablet-UUID                      	Range                                                    	Leader-IP       	Leader-UUID
+874c960c5d82437fb4e09255066ec95f 	hash_split: [0x0000, 0xFFFF]                             	yb1:9100        	e052e33428a849db8814149da0185b8f
+ Container campus-wallet-final-yb1-volume-init-1 Starting 
+ Container campus-wallet-final-cluster-volume-init-1 Starting 
+ Container campus-wallet-final-yb1-volume-init-1 Started 
+ Container campus-wallet-final-yb1-volume-init-1 Waiting 
+ Container campus-wallet-final-cluster-volume-init-1 Started 
+ Container campus-wallet-final-yb1-volume-init-1 Exited 
+ Container campus-wallet-final-cluster-volume-init-1 Waiting 
+ Container campus-wallet-final-cluster-volume-init-1 Exited 
+ Container campus-wallet-final-yb2-1 Starting 
+ Container campus-wallet-final-yb2-1 Started 
+2026-12-18T20:10:59.1350174+05:00

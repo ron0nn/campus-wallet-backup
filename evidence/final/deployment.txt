@@ -1,0 +1,254 @@
+ Container campus-wallet-final-yb3-1 Running 
+ Container campus-wallet-final-yb1-1 Running 
+ Container campus-wallet-final-minio-1 Running 
+ Container campus-wallet-final-yb2-1 Running 
+ Container campus-wallet-final-cluster-volume-init-1 Starting 
+ Container campus-wallet-final-yb1-volume-init-1 Starting 
+ Container campus-wallet-final-cluster-volume-init-1 Started 
+ Container campus-wallet-final-yb1-volume-init-1 Started 
+ Container campus-wallet-final-yb1-volume-init-1 Waiting 
+ Container campus-wallet-final-yb1-volume-init-1 Exited 
+ Container campus-wallet-final-cluster-volume-init-1 Waiting 
+ Container campus-wallet-final-cluster-volume-init-1 Waiting 
+ Container campus-wallet-final-cluster-volume-init-1 Exited 
+ Container campus-wallet-final-cluster-volume-init-1 Exited 
+ Container campus-wallet-final-yb3-1 Waiting 
+ Container campus-wallet-final-yb1-1 Waiting 
+ Container campus-wallet-final-minio-1 Waiting 
+ Container campus-wallet-final-yb1-volume-init-1 Waiting 
+ Container campus-wallet-final-cluster-volume-init-1 Waiting 
+ Container campus-wallet-final-yb2-1 Waiting 
+ Container campus-wallet-final-cluster-volume-init-1 Exited 
+ Container campus-wallet-final-yb3-1 Healthy 
+ Container campus-wallet-final-minio-1 Healthy 
+ Container campus-wallet-final-yb1-volume-init-1 Exited 
+ Container campus-wallet-final-yb2-1 Healthy 
+ Container campus-wallet-final-yb1-1 Healthy 
+ Image campus-wallet-final-api Building 
+ Image campus-wallet-final-backup-worker-1 Building 
+ Image campus-wallet-final-backup-worker-2 Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.72kB 0.0s done
+#1 DONE 0.0s
+
+#2 [api internal] load build definition from Dockerfile
+#2 transferring dockerfile: 327B 0.0s done
+#2 DONE 0.1s
+
+#3 [auth] library/python:pull token for registry-1.docker.io
+#3 DONE 0.0s
+
+#4 [backup-worker-2 internal] load metadata for docker.io/library/python:3.12-slim
+#4 DONE 1.3s
+
+#5 [backup-worker-1 internal] load .dockerignore
+#5 transferring context: 136B 0.0s done
+#5 DONE 0.1s
+
+#6 [backup-worker-2 internal] load build context
+#6 transferring context: 70.15kB 0.1s done
+#6 DONE 0.1s
+
+#7 [backup-worker-2 1/7] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#7 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.1s done
+#7 DONE 0.1s
+
+#6 [api internal] load build context
+#6 DONE 0.1s
+
+#8 [backup-worker-2 2/7] WORKDIR /service
+#8 CACHED
+
+#9 [backup-worker-1 3/7] COPY requirements.txt .
+#9 DONE 0.1s
+
+#10 [backup-worker-2 4/7] RUN pip install --no-cache-dir -r requirements.txt
+#10 3.005 Collecting fastapi==0.115.12 (from -r requirements.txt (line 1))
+#10 3.466   Downloading fastapi-0.115.12-py3-none-any.whl.metadata (27 kB)
+#10 3.627 Collecting uvicorn==0.34.2 (from -r requirements.txt (line 2))
+#10 3.721   Downloading uvicorn-0.34.2-py3-none-any.whl.metadata (6.5 kB)
+#10 3.843 Collecting psycopg==3.2.9 (from psycopg[binary]==3.2.9->-r requirements.txt (line 3))
+#10 3.951   Downloading psycopg-3.2.9-py3-none-any.whl.metadata (4.5 kB)
+#10 4.646 Collecting boto3==1.38.23 (from -r requirements.txt (line 4))
+#10 4.742   Downloading boto3-1.38.23-py3-none-any.whl.metadata (6.6 kB)
+#10 4.968 Collecting pydantic==2.11.3 (from -r requirements.txt (line 5))
+#10 5.066   Downloading pydantic-2.11.3-py3-none-any.whl.metadata (65 kB)
+#10 5.266 Collecting python-multipart==0.0.20 (from -r requirements.txt (line 6))
+#10 5.363   Downloading python_multipart-0.0.20-py3-none-any.whl.metadata (1.8 kB)
+#10 5.475 Collecting httpx==0.28.1 (from -r requirements.txt (line 7))
+#10 5.571   Downloading httpx-0.28.1-py3-none-any.whl.metadata (7.1 kB)
+#10 5.702 Collecting pytest==8.3.5 (from -r requirements.txt (line 8))
+#10 5.796   Downloading pytest-8.3.5-py3-none-any.whl.metadata (7.6 kB)
+#10 6.018 Collecting starlette<0.47.0,>=0.40.0 (from fastapi==0.115.12->-r requirements.txt (line 1))
+#10 6.110   Downloading starlette-0.46.2-py3-none-any.whl.metadata (6.2 kB)
+#10 6.272 Collecting typing-extensions>=4.8.0 (from fastapi==0.115.12->-r requirements.txt (line 1))
+#10 6.367   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#10 6.484 Collecting click>=7.0 (from uvicorn==0.34.2->-r requirements.txt (line 2))
+#10 6.577   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#10 6.681 Collecting h11>=0.8 (from uvicorn==0.34.2->-r requirements.txt (line 2))
+#10 6.774   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+#10 7.405 Collecting botocore<1.39.0,>=1.38.23 (from boto3==1.38.23->-r requirements.txt (line 4))
+#10 7.500   Downloading botocore-1.38.46-py3-none-any.whl.metadata (5.7 kB)
+#10 7.612 Collecting jmespath<2.0.0,>=0.7.1 (from boto3==1.38.23->-r requirements.txt (line 4))
+#10 7.706   Downloading jmespath-1.1.0-py3-none-any.whl.metadata (7.6 kB)
+#10 7.824 Collecting s3transfer<0.14.0,>=0.13.0 (from boto3==1.38.23->-r requirements.txt (line 4))
+#10 7.920   Downloading s3transfer-0.13.1-py3-none-any.whl.metadata (1.7 kB)
+#10 8.025 Collecting annotated-types>=0.6.0 (from pydantic==2.11.3->-r requirements.txt (line 5))
+#10 8.120   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+#10 8.998 Collecting pydantic-core==2.33.1 (from pydantic==2.11.3->-r requirements.txt (line 5))
+#10 9.094   Downloading pydantic_core-2.33.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (6.8 kB)
+#10 9.205 Collecting typing-inspection>=0.4.0 (from pydantic==2.11.3->-r requirements.txt (line 5))
+#10 9.298   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+#10 9.414 Collecting anyio (from httpx==0.28.1->-r requirements.txt (line 7))
+#10 9.509   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+#10 9.629 Collecting certifi (from httpx==0.28.1->-r requirements.txt (line 7))
+#10 9.723   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+#10 9.838 Collecting httpcore==1.* (from httpx==0.28.1->-r requirements.txt (line 7))
+#10 9.933   Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+#10 10.06 Collecting idna (from httpx==0.28.1->-r requirements.txt (line 7))
+#10 10.15   Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+#10 10.26 Collecting iniconfig (from pytest==8.3.5->-r requirements.txt (line 8))
+#10 10.36   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+#10 10.47 Collecting packaging (from pytest==8.3.5->-r requirements.txt (line 8))
+#10 10.56   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+#10 10.68 Collecting pluggy<2,>=1.5 (from pytest==8.3.5->-r requirements.txt (line 8))
+#10 10.77   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+#10 11.24 Collecting psycopg-binary==3.2.9 (from psycopg[binary]==3.2.9->-r requirements.txt (line 3))
+#10 11.33   Downloading psycopg_binary-3.2.9-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (2.9 kB)
+#10 11.45 Collecting python-dateutil<3.0.0,>=2.1 (from botocore<1.39.0,>=1.38.23->boto3==1.38.23->-r requirements.txt (line 4))
+#10 11.55   Downloading python_dateutil-2.9.0.post0-py2.py3-none-any.whl.metadata (8.4 kB)
+#10 11.67 Collecting urllib3!=2.2.0,<3,>=1.25.4 (from botocore<1.39.0,>=1.38.23->boto3==1.38.23->-r requirements.txt (line 4))
+#10 11.77   Downloading urllib3-2.8.1-py3-none-any.whl.metadata (6.9 kB)
+#10 12.07 Collecting six>=1.5 (from python-dateutil<3.0.0,>=2.1->botocore<1.39.0,>=1.38.23->boto3==1.38.23->-r requirements.txt (line 4))
+#10 12.16   Downloading six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+#10 12.27 Downloading fastapi-0.115.12-py3-none-any.whl (95 kB)
+#10 12.46 Downloading uvicorn-0.34.2-py3-none-any.whl (62 kB)
+#10 12.60 Downloading psycopg-3.2.9-py3-none-any.whl (202 kB)
+#10 12.91 Downloading boto3-1.38.23-py3-none-any.whl (139 kB)
+#10 13.12 Downloading pydantic-2.11.3-py3-none-any.whl (443 kB)
+#10 13.60 Downloading python_multipart-0.0.20-py3-none-any.whl (24 kB)
+#10 13.71 Downloading httpx-0.28.1-py3-none-any.whl (73 kB)
+#10 13.85 Downloading pytest-8.3.5-py3-none-any.whl (343 kB)
+#10 14.21 Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+#10 14.36 Downloading psycopg_binary-3.2.9-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (4.4 MB)
+#10 17.54    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.4/4.4 MB 1.4 MB/s eta 0:00:00
+#10 17.64 Downloading pydantic_core-2.33.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (2.0 MB)
+#10 18.99    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 1.5 MB/s eta 0:00:00
+#10 19.09 Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#10 19.19 Downloading botocore-1.38.46-py3-none-any.whl (13.7 MB)
+#10 25.08    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 13.7/13.7 MB 2.4 MB/s eta 0:00:00
+#10 25.18 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#10 25.30 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#10 25.39 Downloading jmespath-1.1.0-py3-none-any.whl (20 kB)
+#10 25.49 Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+#10 25.59 Downloading s3transfer-0.13.1-py3-none-any.whl (85 kB)
+#10 25.70 Downloading starlette-0.46.2-py3-none-any.whl (72 kB)
+#10 25.82 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#10 25.95 Downloading idna-3.22-py3-none-any.whl (70 kB)
+#10 26.06 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#10 26.16 Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+#10 26.26 Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+#10 26.37 Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+#10 26.48 Downloading packaging-26.4-py3-none-any.whl (140 kB)
+#10 26.59 Downloading python_dateutil-2.9.0.post0-py2.py3-none-any.whl (229 kB)
+#10 26.73 Downloading urllib3-2.8.1-py3-none-any.whl (137 kB)
+#10 26.85 Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+#10 26.96 Installing collected packages: urllib3, typing-extensions, six, python-multipart, psycopg-binary, pluggy, packaging, jmespath, iniconfig, idna, h11, click, certifi, annotated-types, uvicorn, typing-inspection, python-dateutil, pytest, pydantic-core, psycopg, httpcore, anyio, starlette, pydantic, httpx, botocore, s3transfer, fastapi, boto3
+#10 30.80 Successfully installed annotated-types-0.8.0 anyio-4.16.0 boto3-1.38.23 botocore-1.38.46 certifi-2026.11.20 click-8.5.1 fastapi-0.115.12 h11-0.16.0 httpcore-1.0.9 httpx-0.28.1 idna-3.22 iniconfig-2.3.1 jmespath-1.1.0 packaging-26.4 pluggy-1.7.0 psycopg-3.2.9 psycopg-binary-3.2.9 pydantic-2.11.3 pydantic-core-2.33.1 pytest-8.3.5 python-dateutil-2.9.0.post0 python-multipart-0.0.20 s3transfer-0.13.1 six-1.17.0 starlette-0.46.2 typing-extensions-4.16.0 typing-inspection-0.4.5 urllib3-2.8.1 uvicorn-0.34.2
+#10 30.80 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#10 31.18 
+#10 31.18 [notice] A new release of pip is available: 25.0.1 -> 26.3.1
+#10 31.18 [notice] To update, run: pip install --upgrade pip
+#10 DONE 31.7s
+
+#10 [api 4/7] RUN pip install --no-cache-dir -r requirements.txt
+#10 DONE 31.7s
+
+#11 [api 5/7] COPY app ./app
+#11 DONE 0.3s
+
+#11 [backup-worker-2 5/7] COPY app ./app
+#11 DONE 0.3s
+
+#12 [backup-worker-1 6/7] COPY scripts ./scripts
+#12 DONE 0.1s
+
+#13 [backup-worker-2 7/7] COPY tests ./tests
+#13 DONE 0.1s
+
+#13 [backup-worker-1 7/7] COPY tests ./tests
+#13 DONE 0.1s
+
+#14 [api] exporting to image
+#14 exporting layers
+#14 exporting layers 3.7s done
+#14 exporting manifest sha256:0f5a61ced5ab87e0bfbe5f01952e82940f6513fe7dd3f8e302487c1fec0c00a5 0.1s done
+#14 exporting config sha256:544e143e9d98ba97c07fdaf12bb08d6d5d2b9313d8dbfa34a9cd7f9d9804fee5
+#14 exporting config sha256:544e143e9d98ba97c07fdaf12bb08d6d5d2b9313d8dbfa34a9cd7f9d9804fee5 0.1s done
+#14 exporting attestation manifest sha256:5fb7d950c22e98d1ee8a49cbf693d7d4c196e83f463a75321471132f8cc552bd 0.1s done
+#14 exporting manifest list sha256:1c440ecc16db71e8fc20b84ab5942ba9c6cf980218b61da063fbc99c8af88617
+#14 exporting manifest list sha256:1c440ecc16db71e8fc20b84ab5942ba9c6cf980218b61da063fbc99c8af88617 0.1s done
+#14 naming to docker.io/library/campus-wallet-final-api:latest 0.0s done
+#14 unpacking to docker.io/library/campus-wallet-final-api:latest
+#14 unpacking to docker.io/library/campus-wallet-final-api:latest 3.3s done
+#14 DONE 7.4s
+
+#15 [backup-worker-2] exporting to image
+#15 exporting layers 3.7s done
+#15 exporting manifest sha256:80928e16a73c89de995160304f51d5a1ff6d7cc918ee23af5535ee1c69001501 0.1s done
+#15 exporting config sha256:38ecd8723e716cc95426fbb8b31ce4583a767b3ddb29452a37822f19f0409c22 0.1s done
+#15 exporting attestation manifest sha256:50a0f37a9ba72f0965a2fcf2b6fc776201393fee3fce6bc4e784ebe07be2802a 0.1s done
+#15 exporting manifest list sha256:38c2f3be3c5b96af0201fee932d845493ae6d41f24426a6e0b2915f264f712ea 0.1s done
+#15 naming to docker.io/library/campus-wallet-final-backup-worker-2:latest 0.0s done
+#15 unpacking to docker.io/library/campus-wallet-final-backup-worker-2:latest 3.3s done
+#15 DONE 7.4s
+
+#16 [backup-worker-1] exporting to image
+#16 exporting layers 3.7s done
+#16 exporting manifest sha256:e2c801335f92e5e1a9bc051a0a6e0b9d2dc9eeb83bc63e6c4019feee62638c34 0.1s done
+#16 exporting config sha256:bd76d8423555a843c7c3f2427f7b2d2be231c1adf571e7d8de627ff870289816 0.1s done
+#16 exporting attestation manifest sha256:324bef68d9dd2db352a4e9f2e13062dca160623aecd3b574c0cf8c15d95b3ee2 0.1s done
+#16 exporting manifest list sha256:ea3e1fed0b1041b84ce2e2df4027f74f331541ad484ae1e682257264f9438dcd 0.1s done
+#16 naming to docker.io/library/campus-wallet-final-backup-worker-1:latest 0.0s done
+#16 unpacking to docker.io/library/campus-wallet-final-backup-worker-1:latest 3.3s done
+#16 DONE 7.5s
+
+#17 [backup-worker-2] resolving provenance for metadata file
+#17 DONE 0.2s
+
+#18 [api] resolving provenance for metadata file
+#18 DONE 0.1s
+
+#19 [backup-worker-1] resolving provenance for metadata file
+#19 DONE 0.0s
+ Image campus-wallet-final-backup-worker-1 Built 
+ Image campus-wallet-final-backup-worker-2 Built 
+ Image campus-wallet-final-api Built 
+ Container campus-wallet-final-api-run-0903e1b1ec4f Creating 
+ Container campus-wallet-final-api-run-0903e1b1ec4f Created 
+{
+  "run_id": "CWFB-BERGELDI-ARON-FINAL-01",
+  "bucket": "cwfb-bergeldi-aron-final-01",
+  "signed_head": 200
+}
+ Container campus-wallet-final-api-1 Recreate 
+ Container campus-wallet-final-api-1 Recreated 
+ Container campus-wallet-final-api-1 Starting 
+ Container campus-wallet-final-api-1 Started 
+{"status":"ok","run_id":"CWFB-BERGELDI-ARON-FINAL-01"}
+ Container campus-wallet-final-backup-worker-2-1 Recreate 
+ Container campus-wallet-final-backup-worker-1-1 Recreate 
+ Container campus-wallet-final-backup-worker-1-1 Recreated 
+ Container campus-wallet-final-backup-worker-2-1 Recreated 
+ Container campus-wallet-final-backup-worker-1-1 Starting 
+ Container campus-wallet-final-backup-worker-2-1 Starting 
+ Container campus-wallet-final-backup-worker-1-1 Started 
+ Container campus-wallet-final-backup-worker-2-1 Started 
+NAME                                    IMAGE                                           COMMAND                  SERVICE           CREATED         STATUS                   PORTS
+campus-wallet-final-api-1               campus-wallet-final-api                         "uvicorn app.main:ap…"   api               9 seconds ago   Up 7 seconds (healthy)   127.0.0.1:8000->8000/tcp
+campus-wallet-final-backup-worker-1-1   campus-wallet-final-backup-worker-1             "python -m app.worker"   backup-worker-1   5 seconds ago   Up Less than a second    8000/tcp
+campus-wallet-final-backup-worker-2-1   campus-wallet-final-backup-worker-2             "python -m app.worker"   backup-worker-2   5 seconds ago   Up Less than a second    8000/tcp
+campus-wallet-final-minio-1             coollabsio/minio:RELEASE.2025-10-15T17-29-55Z   "/usr/bin/docker-ent…"   minio             7 minutes ago   Up 7 minutes             127.0.0.1:9000-9001->9000-9001/tcp
+campus-wallet-final-yb1-1               yugabytedb/yugabyte:2026.1.3.2-b1               "/sbin/tini -- bin/y…"   yb1               7 minutes ago   Up 7 minutes (healthy)   127.0.0.1:5433->5433/tcp, 127.0.0.1:15433->15433/tcp
+campus-wallet-final-yb2-1               yugabytedb/yugabyte:2026.1.3.2-b1               "/sbin/tini -- bin/y…"   yb2               6 minutes ago   Up 6 minutes (healthy)   5433/tcp, 6379/tcp, 7000/tcp, 7100/tcp, 7200/tcp, 9000/tcp, 9042/tcp, 9100/tcp, 10100/tcp, 11000/tcp, 12000/tcp, 18018/tcp
+campus-wallet-final-yb3-1               yugabytedb/yugabyte:2026.1.3.2-b1               "/sbin/tini -- bin/y…"   yb3               6 minutes ago   Up 6 minutes (healthy)   5433/tcp, 6379/tcp, 7000/tcp, 7100/tcp, 7200/tcp, 9000/tcp, 9042/tcp, 9100/tcp, 10100/tcp, 11000/tcp, 12000/tcp, 18018/tcp

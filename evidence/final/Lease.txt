@@ -1,0 +1,37 @@
+ Container campus-wallet-final-backup-worker-1-1 Recreate 
+ Container campus-wallet-final-backup-worker-2-1 Recreate 
+ Container campus-wallet-final-backup-worker-2-1 Recreated 
+ Container campus-wallet-final-backup-worker-1-1 Recreated 
+ Container campus-wallet-final-backup-worker-1-1 Starting 
+ Container campus-wallet-final-backup-worker-2-1 Starting 
+ Container campus-wallet-final-backup-worker-1-1 Started 
+ Container campus-wallet-final-backup-worker-2-1 Started 
+{"file_id":"236d976e-b228-4a68-a9f7-c2c2fe4cec14","sha256":"9534afa7112e719fdecf01ee45dd7493a86cec06c7d61d538cfad9b4567bcce6","size_bytes":27,"status":"UPLOADED","run_id":"CWFB-BERGELDI-ARON-FINAL-01"}
+2026-12-18T20:08:30.6900314+05:00
+{"file_id":"236d976e-b228-4a68-a9f7-c2c2fe4cec14","run_id":"CWFB-BERGELDI-ARON-FINAL-01","owner_name":"Aron","original_name":"lease.txt","file_kind":"UPLOAD","transfer_id":null,"original_key":"originals/CWFB-BERGELDI-ARON-FINAL-01/236d976e-b228-4a68-a9f7-c2c2fe4cec14/lease.txt","backup_key":null,"restored_key":null,"sha256":"9534afa7112e719fdecf01ee45dd7493a86cec06c7d61d538cfad9b4567bcce6","size_bytes":27,"status":"UPLOADED","created_at":"2026-12-18 15:08:28.097436+00:00","updated_at":"2026-12-18 15:08:28.097436+00:00","worker_id":"worker-1","job":"RUNNING","attempts":1,"lease_until":"2026-12-18 15:08:43.007530+00:00"}
+ Container campus-wallet-final-backup-worker-1-1 Stopping 
+ Container campus-wallet-final-backup-worker-1-1 Stopped 
+NAME                                    IMAGE                                 COMMAND                  SERVICE           CREATED          STATUS                                PORTS
+campus-wallet-final-backup-worker-1-1   campus-wallet-final-backup-worker-1   "python -m app.worker"   backup-worker-1   11 seconds ago   Exited (137) Less than a second ago   
+2026-12-18T20:08:36.9636353+05:00
+{"file_id":"236d976e-b228-4a68-a9f7-c2c2fe4cec14","job":"RUNNING","worker_id":"worker-1","attempts":1,"lease_until":"2026-12-18 15:08:43.007530+00:00"}
+2026-12-18T20:08:41.1559144+05:00
+{"file_id":"236d976e-b228-4a68-a9f7-c2c2fe4cec14","job":"RUNNING","worker_id":"worker-1","attempts":1,"lease_until":"2026-12-18 15:08:43.007530+00:00"}
+2026-12-18T20:08:45.2811558+05:00
+{"file_id":"236d976e-b228-4a68-a9f7-c2c2fe4cec14","job":"RUNNING","worker_id":"worker-2","attempts":2,"lease_until":"2026-12-18 15:08:59.292155+00:00"}
+2026-12-18T20:08:49.6253800+05:00
+{"file_id":"236d976e-b228-4a68-a9f7-c2c2fe4cec14","job":"RUNNING","worker_id":"worker-2","attempts":2,"lease_until":"2026-12-18 15:08:59.292155+00:00"}
+2026-12-18T20:08:53.6934680+05:00
+{"file_id":"236d976e-b228-4a68-a9f7-c2c2fe4cec14","job":"RUNNING","worker_id":"worker-2","attempts":2,"lease_until":"2026-12-18 15:08:59.292155+00:00"}
+2026-12-18T20:08:57.7417911+05:00
+{"file_id":"236d976e-b228-4a68-a9f7-c2c2fe4cec14","job":"VERIFIED","worker_id":"worker-2","attempts":2,"lease_until":null}
+backup-worker-2-1  | 2026-12-18 15:08:44,582 INFO backup claimed job=e7a71de2-9eb3-48f1-89c2-7ee0ff5ed3da file=236d976e-b228-4a68-a9f7-c2c2fe4cec14 attempt=2
+backup-worker-2-1  | 2026-12-18 15:08:54,870 INFO backup verified file=236d976e-b228-4a68-a9f7-c2c2fe4cec14 sha256=9534afa7112e719fdecf01ee45dd7493a86cec06c7d61d538cfad9b4567bcce6 attempts=2
+ Container campus-wallet-final-backup-worker-2-1 Recreate 
+ Container campus-wallet-final-backup-worker-1-1 Recreate 
+ Container campus-wallet-final-backup-worker-1-1 Recreated 
+ Container campus-wallet-final-backup-worker-2-1 Recreated 
+ Container campus-wallet-final-backup-worker-1-1 Starting 
+ Container campus-wallet-final-backup-worker-2-1 Starting 
+ Container campus-wallet-final-backup-worker-1-1 Started 
+ Container campus-wallet-final-backup-worker-2-1 Started 

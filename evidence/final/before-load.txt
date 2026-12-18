@@ -1,0 +1,9 @@
+{
+  "run_id": "CWFB-BERGELDI-ARON-FINAL-01",
+  "accounts": 18,
+  "total": "4720.00",
+  "minimum": "0.00",
+  "transfers": 62,
+  "verified_receipts": 62,
+  "invalid_journals": []
+}

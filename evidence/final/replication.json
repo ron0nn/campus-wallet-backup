@@ -1,0 +1,16 @@
+{
+  "liveReplicas": {
+    "numReplicas": 3,
+    "placementBlocks": [
+      {
+        "cloudInfo": {
+          "placementCloud": "cloud1",
+          "placementRegion": "datacenter1",
+          "placementZone": "rack1"
+        },
+        "minNumReplicas": 3
+      }
+    ],
+    "placementUuid": "ZGYxZTZhNTEtNTg4OS00NDM5LTk3OTAtNThhY2UxYTE5NTdh"
+  }
+}

@@ -1,0 +1,20 @@
+[
+    {
+        "account_id":  "3922890e-0617-4aa0-9d19-640627f07385",
+        "owner_name":  "Aron-CWFB-BERGELDI-ARON-FINAL-01-7c664c59",
+        "balance":  "1000.00",
+        "run_id":  "CWFB-BERGELDI-ARON-FINAL-01"
+    },
+    {
+        "account_id":  "76aaaf56-3488-4f00-8f6f-9a4f4fc157d0",
+        "owner_name":  "Mira-CWFB-BERGELDI-ARON-FINAL-01-7c664c59",
+        "balance":  "100.00",
+        "run_id":  "CWFB-BERGELDI-ARON-FINAL-01"
+    },
+    {
+        "account_id":  "27a0a0d8-a796-4c3c-ae5c-69608b20366d",
+        "owner_name":  "Race-CWFB-BERGELDI-ARON-FINAL-01-7c664c59",
+        "balance":  "100.00",
+        "run_id":  "CWFB-BERGELDI-ARON-FINAL-01"
+    }
+]

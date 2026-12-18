@@ -1,0 +1,45 @@
+{
+  "file": {
+    "file_id": "81f6017b-aa6d-4a77-b6ae-d36f4595611c",
+    "run_id": "CWFB-BERGELDI-ARON-FINAL-01",
+    "owner_name": "wallet-service",
+    "original_name": "receipt-d5fd4eb2-d98e-4c25-a0b5-bc6ab7643f81.json",
+    "file_kind": "RECEIPT",
+    "transfer_id": "d5fd4eb2-d98e-4c25-a0b5-bc6ab7643f81",
+    "sha256": "c59a89c2dae07416494a7bbfbf0ac8ab3d3f12c83791d37b069174b2bad75366",
+    "size_bytes": 506,
+    "status": "BACKED_UP"
+  },
+  "backup_job": {
+    "status": "VERIFIED",
+    "worker_id": "worker-2",
+    "attempts": 1,
+    "last_error": null
+  }
+}
+{
+  "receipt": {
+    "amount": "25.00",
+    "from_account": "3922890e-0617-4aa0-9d19-640627f07385",
+    "ledger": [
+      {
+        "account_id": "76aaaf56-3488-4f00-8f6f-9a4f4fc157d0",
+        "amount": "25.00",
+        "direction": "CREDIT"
+      },
+      {
+        "account_id": "3922890e-0617-4aa0-9d19-640627f07385",
+        "amount": "25.00",
+        "direction": "DEBIT"
+      }
+    ],
+    "run_id": "CWFB-BERGELDI-ARON-FINAL-01",
+    "to_account": "76aaaf56-3488-4f00-8f6f-9a4f4fc157d0",
+    "transfer_id": "d5fd4eb2-d98e-4c25-a0b5-bc6ab7643f81"
+  },
+  "original": "originals/CWFB-BERGELDI-ARON-FINAL-01/receipts/d5fd4eb2-d98e-4c25-a0b5-bc6ab7643f81.json",
+  "backup": "backups/CWFB-BERGELDI-ARON-FINAL-01/81f6017b-aa6d-4a77-b6ae-d36f4595611c/receipt-d5fd4eb2-d98e-4c25-a0b5-bc6ab7643f81.json",
+  "original_sha256": "c59a89c2dae07416494a7bbfbf0ac8ab3d3f12c83791d37b069174b2bad75366",
+  "backup_sha256": "c59a89c2dae07416494a7bbfbf0ac8ab3d3f12c83791d37b069174b2bad75366",
+  "identical": true
+}

@@ -1,0 +1,45 @@
+{
+    "http":  201,
+    "before":  {
+                   "3922890e-0617-4aa0-9d19-640627f07385":  "1000.00",
+                   "76aaaf56-3488-4f00-8f6f-9a4f4fc157d0":  "100.00"
+               },
+    "after":  {
+                  "3922890e-0617-4aa0-9d19-640627f07385":  "975.00",
+                  "76aaaf56-3488-4f00-8f6f-9a4f4fc157d0":  "125.00"
+              },
+    "transfer":  {
+                     "transfer_id":  "d5fd4eb2-d98e-4c25-a0b5-bc6ab7643f81",
+                     "run_id":  "CWFB-BERGELDI-ARON-FINAL-01",
+                     "idempotency_key":  "pay-3922890e-0617-4aa0-9d19-640627f07385",
+                     "from_account":  "3922890e-0617-4aa0-9d19-640627f07385",
+                     "to_account":  "76aaaf56-3488-4f00-8f6f-9a4f4fc157d0",
+                     "amount":  "25.00",
+                     "status":  "RECEIPT_PENDING",
+                     "receipt":  {
+                                     "file_id":  "81f6017b-aa6d-4a77-b6ae-d36f4595611c",
+                                     "run_id":  "CWFB-BERGELDI-ARON-FINAL-01",
+                                     "owner_name":  "wallet-service",
+                                     "original_name":  "receipt-d5fd4eb2-d98e-4c25-a0b5-bc6ab7643f81.json",
+                                     "file_kind":  "RECEIPT",
+                                     "transfer_id":  "d5fd4eb2-d98e-4c25-a0b5-bc6ab7643f81",
+                                     "sha256":  null,
+                                     "size_bytes":  null,
+                                     "status":  "PENDING"
+                                 }
+                 },
+    "ledger":  [
+                   {
+                       "entry_id":  "7c8a8120-dc89-483a-9df2-befe7e7dfc9a",
+                       "account_id":  "76aaaf56-3488-4f00-8f6f-9a4f4fc157d0",
+                       "direction":  "CREDIT",
+                       "amount":  "25.00"
+                   },
+                   {
+                       "entry_id":  "ee183ba7-582c-4f36-96fa-37375e1b32ac",
+                       "account_id":  "3922890e-0617-4aa0-9d19-640627f07385",
+                       "direction":  "DEBIT",
+                       "amount":  "25.00"
+                   }
+               ]
+}

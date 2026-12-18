@@ -1,0 +1,19 @@
+{
+  "file": {
+    "file_id": "81f6017b-aa6d-4a77-b6ae-d36f4595611c",
+    "run_id": "CWFB-BERGELDI-ARON-FINAL-01",
+    "owner_name": "wallet-service",
+    "original_name": "receipt-d5fd4eb2-d98e-4c25-a0b5-bc6ab7643f81.json",
+    "file_kind": "RECEIPT",
+    "transfer_id": "d5fd4eb2-d98e-4c25-a0b5-bc6ab7643f81",
+    "sha256": "c59a89c2dae07416494a7bbfbf0ac8ab3d3f12c83791d37b069174b2bad75366",
+    "size_bytes": 506,
+    "status": "RESTORED"
+  },
+  "backup_job": {
+    "status": "VERIFIED",
+    "worker_id": "worker-2",
+    "attempts": 1,
+    "last_error": null
+  }
+}

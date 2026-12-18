@@ -1,0 +1,55 @@
+2026-12-18T20:11:44.2030172+05:00
+ Container campus-wallet-final-yb2-1 Stopping 
+ Container campus-wallet-final-yb3-1 Stopping 
+ Container campus-wallet-final-yb3-1 Stopped 
+ Container campus-wallet-final-yb2-1 Stopped 
+NAME                        IMAGE                               COMMAND                  SERVICE   CREATED          STATUS                                PORTS
+campus-wallet-final-yb2-1   yugabytedb/yugabyte:2026.1.3.2-b1   "/sbin/tini -- bin/y…"   yb2       10 minutes ago   Exited (137) Less than a second ago   
+campus-wallet-final-yb3-1   yugabytedb/yugabyte:2026.1.3.2-b1   "/sbin/tini -- bin/y…"   yb3       10 minutes ago   Exited (1) 2 seconds ago              
+quorum-20fb69b2-f4c0-44bd-af71-b06dbca7523c
+2026-12-18T20:11:53.1663836+05:00
+503 {"detail":"Database unavailable. Check the same key on retry."}
+2026-12-18T20:12:05.1665606+05:00
+ Container campus-wallet-final-yb1-volume-init-1 Starting 
+ Container campus-wallet-final-cluster-volume-init-1 Starting 
+ Container campus-wallet-final-yb1-volume-init-1 Started 
+ Container campus-wallet-final-yb1-volume-init-1 Waiting 
+ Container campus-wallet-final-cluster-volume-init-1 Started 
+ Container campus-wallet-final-yb1-volume-init-1 Exited 
+ Container campus-wallet-final-cluster-volume-init-1 Waiting 
+ Container campus-wallet-final-cluster-volume-init-1 Waiting 
+ Container campus-wallet-final-cluster-volume-init-1 Exited 
+ Container campus-wallet-final-yb3-1 Starting 
+ Container campus-wallet-final-cluster-volume-init-1 Exited 
+ Container campus-wallet-final-yb2-1 Starting 
+ Container campus-wallet-final-yb3-1 Started 
+ Container campus-wallet-final-yb2-1 Started 
+2026-12-18T20:12:07.1461680+05:00
+ Container campus-wallet-final-yb3-1 Running 
+ Container campus-wallet-final-yb1-1 Running 
+ Container campus-wallet-final-yb2-1 Running 
+ Container campus-wallet-final-cluster-volume-init-1 Starting 
+ Container campus-wallet-final-yb1-volume-init-1 Starting 
+ Container campus-wallet-final-cluster-volume-init-1 Started 
+ Container campus-wallet-final-yb1-volume-init-1 Started 
+ Container campus-wallet-final-yb1-volume-init-1 Waiting 
+ Container campus-wallet-final-yb1-volume-init-1 Exited 
+ Container campus-wallet-final-cluster-volume-init-1 Waiting 
+ Container campus-wallet-final-cluster-volume-init-1 Waiting 
+ Container campus-wallet-final-cluster-volume-init-1 Exited 
+ Container campus-wallet-final-cluster-volume-init-1 Exited 
+ Container campus-wallet-final-yb1-volume-init-1 Waiting 
+ Container campus-wallet-final-yb3-1 Waiting 
+ Container campus-wallet-final-yb1-1 Waiting 
+ Container campus-wallet-final-cluster-volume-init-1 Waiting 
+ Container campus-wallet-final-yb2-1 Waiting 
+ Container campus-wallet-final-yb1-volume-init-1 Exited 
+ Container campus-wallet-final-yb1-1 Healthy 
+ Container campus-wallet-final-cluster-volume-init-1 Exited 
+ Container campus-wallet-final-yb3-1 Healthy 
+ Container campus-wallet-final-yb2-1 Healthy 
+ posted_during_quorum_loss 
+---------------------------
+                         0
+(1 row)
+

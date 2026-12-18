@@ -1,0 +1,19 @@
+{
+  "amount": "25.00",
+  "from_account": "3922890e-0617-4aa0-9d19-640627f07385",
+  "ledger": [
+    {
+      "account_id": "76aaaf56-3488-4f00-8f6f-9a4f4fc157d0",
+      "amount": "25.00",
+      "direction": "CREDIT"
+    },
+    {
+      "account_id": "3922890e-0617-4aa0-9d19-640627f07385",
+      "amount": "25.00",
+      "direction": "DEBIT"
+    }
+  ],
+  "run_id": "CWFB-BERGELDI-ARON-FINAL-01",
+  "to_account": "76aaaf56-3488-4f00-8f6f-9a4f4fc157d0",
+  "transfer_id": "d5fd4eb2-d98e-4c25-a0b5-bc6ab7643f81"
+}

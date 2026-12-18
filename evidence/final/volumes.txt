@@ -1,0 +1,5 @@
+DRIVER    VOLUME NAME
+local     campus-wallet-final_minio-data
+local     campus-wallet-final_yb1-data
+local     campus-wallet-final_yb2-data
+local     campus-wallet-final_yb3-data

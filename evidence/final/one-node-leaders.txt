@@ -1,0 +1,27 @@
+2026-12-18T20:09:31.9462358+05:00
+ host | port | node_type 
+------+------+-----------
+ yb1  | 5433 | primary
+ yb2  | 5433 | primary
+ yb3  | 5433 | primary
+(3 rows)
+
+Tablet Server UUID               RPC Host/Port Heartbeat delay Status   Reads/s  Writes/s Uptime   SST total size  SST uncomp size SST #files      Memory   Broadcast Host/Port 
+e052e33428a849db8814149da0185b8f yb1:9100 0.01s           ALIVE    0.75     0.38     519      215.72 KB       401.45 KB       3               78.45 MB yb1:9100
+9671c10b632148a4bc2f5818ecddb828 yb2:9100 8.52s           ALIVE    12.33    41.77    472      215.72 KB       401.45 KB       3               57.51 MB yb2:9100
+11b9bdf261074b238b20eb9de11ed09c yb3:9100 0.01s           ALIVE    9.20     7.44     482      147.99 KB       322.40 KB       2               55.90 MB yb3:9100
+accounts
+Tablet-UUID                      	Range                                                    	Leader-IP       	Leader-UUID
+6348712532324306ae2812c358060084 	hash_split: [0x0000, 0xFFFF]                             	yb3:9100        	11b9bdf261074b238b20eb9de11ed09c
+transfers
+Tablet-UUID                      	Range                                                    	Leader-IP       	Leader-UUID
+a557ba6a4fd54023bf58d4db8f735094 	hash_split: [0x0000, 0xFFFF]                             	yb1:9100        	e052e33428a849db8814149da0185b8f
+ledger_entries
+Tablet-UUID                      	Range                                                    	Leader-IP       	Leader-UUID
+874c960c5d82437fb4e09255066ec95f 	hash_split: [0x0000, 0xFFFF]                             	yb1:9100        	e052e33428a849db8814149da0185b8f
+files
+Tablet-UUID                      	Range                                                    	Leader-IP       	Leader-UUID
+4829b2d196b34d9cb9a5400180b0bd8b 	hash_split: [0x0000, 0xFFFF]                             	yb3:9100        	11b9bdf261074b238b20eb9de11ed09c
+backup_jobs
+Tablet-UUID                      	Range                                                    	Leader-IP       	Leader-UUID
+a0ed2292e3364c2a8ae39261744a866e 	hash_split: [0x0000, 0xFFFF]                             	yb3:9100        	11b9bdf261074b238b20eb9de11ed09c
